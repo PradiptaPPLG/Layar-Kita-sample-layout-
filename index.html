@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Layar Kita - Cinema Booking</title>
+
+<style>
+
+:root {
+    --dark: #111827;
+    --dark-2: #1f2937;
+    --orange: #f97316;
+    --orange-light: #fff1e8;
+    --bg: #f5f5f5;
+    --white: #ffffff;
+    --text: #18202f;
+    --muted: #7b8492;
+    --border: #e5e7eb;
+    --green: #16a34a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    height: 72px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.logo-mark {
+    width: 34px;
+    height: 34px;
+    background: var(--orange);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 900;
+}
+
+.nav {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav li {
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.nav li:hover,
+.nav li.active {
+    color: var(--dark);
+    font-weight: bold;
+}
+
+.account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.account span {
+    font-size: 13px;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--dark);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    max-width: 1200px;
+    margin: 25px auto 0;
+    padding: 0 20px;
+}
+
+.hero-card {
+    height: 310px;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 12, 20, .96) 0%,
+            rgba(8, 12, 20, .82) 38%,
+            rgba(8, 12, 20, .18) 100%
+        ),
+        url("https://image.tmdb.org/t/p/w1280/6ZLFjRrXGv3B5lQ8LxN7YfWQ0jR.jpg")
+        center/cover;
+}
+
+.hero-content {
+    position: absolute;
+    left: 45px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    max-width: 500px;
+}
+
+.hero-label {
+    display: inline-block;
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: 37px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #c9ced6;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.hero-button {
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 12px 19px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ================= SEARCH ================= */
+
+.search-area {
+    max-width: 1120px;
+    margin: -28px auto 0;
+    position: relative;
+    z-index: 3;
+    padding: 0 20px;
+}
+
+.search-box {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.10);
+
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr auto;
+    gap: 12px;
+}
+
+.field label {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.field select,
+.field input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    background: #fafafa;
+    border-radius: 7px;
+    outline: none;
+}
+
+.search-button {
+    align-self: end;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: var(--dark);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ================= MAIN ================= */
+
+.container {
+    max-width: 1120px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 20px;
+}
+
+.section-head h2 {
+    font-size: 24px;
+}
+
+.section-head p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* ================= DATE PICKER ================= */
+
+.dates {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 25px;
+    overflow-x: auto;
+}
+
+.date {
+    min-width: 75px;
+    padding: 11px 9px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.date small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.date strong {
+    font-size: 17px;
+}
+
+.date.active {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: white;
+}
+
+.date.active small {
+    color: white;
+}
+
+/* ================= CONTENT ================= */
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    gap: 25px;
+    align-items: start;
+}
+
+/* ================= MOVIE GRID ================= */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.movie {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: .2s;
+}
+
+.movie:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.08);
+}
+
+.movie.selected {
+    border: 2px solid var(--orange);
+}
+
+.poster {
+    height: 285px;
+    background: #ddd;
+    overflow: hidden;
+}
+
+.poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-info {
+    padding: 13px;
+}
+
+.movie-info h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.movie-meta {
+    display: flex;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 11px;
+}
+
+.rating {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.showtimes {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.time {
+    border: 1px solid var(--border);
+    background: #fafafa;
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.time:hover,
+.time.selected {
+    background: var(--dark);
+    color: white;
+    border-color: var(--dark);
+}
+
+/* ================= BOOKING PANEL ================= */
+
+.booking {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+    position: sticky;
+    top: 20px;
+}
+
+.booking h2 {
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.empty {
+    border: 1px dashed #cbd5e1;
+    border-radius: 9px;
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.selected-movie {
+    display: none;
+}
+
+.selected-movie img {
+    width: 80px;
+    height: 105px;
+    object-fit: cover;
+    border-radius: 7px;
+    float: left;
+    margin-right: 13px;
+}
+
+.selected-movie h3 {
+    font-size: 15px;
+    padding-top: 8px;
+}
+
+.selected-movie p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.clear {
+    clear: both;
+}
+
+.booking-section {
+    border-top: 1px solid var(--border);
+    margin-top: 18px;
+    padding-top: 18px;
+}
+
+.booking-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* ================= SEATS ================= */
+
+.screen {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 6px;
+    border-radius: 3px;
+    font-size: 9px;
+    margin-bottom: 18px;
+}
+
+.seats {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 7px;
+    max-width: 220px;
+    margin: auto;
+}
+
+.seat {
+    width: 25px;
+    height: 22px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px 5px 3px 3px;
+    cursor: pointer;
+    background: white;
+}
+
+.seat:hover {
+    border-color: var(--orange);
+}
+
+.seat.selected {
+    background: var(--orange);
+    border-color: var(--orange);
+}
+
+.seat.taken {
+    background: #d1d5db;
+    border-color: #d1d5db;
+    cursor: not-allowed;
+}
+
+/* ================= SUMMARY ================= */
+
+.summary {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 17px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 11px;
+}
+
+.total {
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    margin-top: 14px;
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.book {
+    width: 100%;
+    margin-top: 17px;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: var(--orange);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.book:hover {
+    background: #ea580c;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width: 950px) {
+
+    .nav {
+        display: none;
+    }
+
+    .search-box {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .booking {
+        position: static;
+    }
+}
+
+@media(max-width: 650px) {
+
+    .hero-card {
+        height: 350px;
+    }
+
+    .hero-content {
+        left: 25px;
+        right: 25px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .search-box {
+        grid-template-columns: 1fr;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .poster {
+        height: 235px;
+    }
+}
+
+@media(max-width: 450px) {
+
+    .movie-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .poster {
+        height: 220px;
+    }
+
+    .movie-info {
+        padding: 10px;
+    }
+
+    .movie-info h3 {
+        font-size: 13px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <div class="logo-mark">L</div>
+        Layar Kita
+    </div>
+
+    <ul class="nav">
+        <li class="active">Beranda</li>
+        <li>Film</li>
+        <li>Bioskop</li>
+        <li>Pesanan</li>
+    </ul>
+
+    <div class="account">
+        <span>Pradipta</span>
+        <div class="avatar">P</div>
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-card">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                NOW SHOWING
+            </div>
+
+            <h1>
+                Temukan Film Favoritmu di Layar Kita
+            </h1>
+
+            <p>
+                Pilih film, tentukan jadwal, pilih kursi,
+                dan pesan tiket bioskop dengan mudah.
+            </p>
+
+            <button class="hero-button">
+                Lihat Film
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH -->
+
+<div class="search-area">
+
+    <div class="search-box">
+
+        <div class="field">
+            <label>BIOSKOP</label>
+
+            <select>
+                <option>Semua Bioskop</option>
+                <option>Layar Kita Central</option>
+                <option>Layar Kita Plaza</option>
+                <option>Layar Kita Square</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>TANGGAL</label>
+
+            <input type="date" id="movieDate">
+        </div>
+
+        <div class="field">
+            <label>FORMAT</label>
+
+            <select>
+                <option>Semua Format</option>
+                <option>Regular</option>
+                <option>IMAX</option>
+                <option>4DX</option>
+            </select>
+        </div>
+
+        <button class="search-button">
+            Cari Film
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN -->
+
+<main class="container">
+
+    <div class="section-head">
+
+        <div>
+            <h2>Film yang Tayang</h2>
+            <p>Pilih film dan jadwal yang ingin kamu tonton.</p>
+        </div>
+
+    </div>
+
+
+    <!-- DATES -->
+
+    <div class="dates">
+
+        <div class="date active">
+            <small>JUM</small>
+            <strong>21</strong>
+        </div>
+
+        <div class="date">
+            <small>SAB</small>
+            <strong>22</strong>
+        </div>
+
+        <div class="date">
+            <small>MIN</small>
+            <strong>23</strong>
+        </div>
+
+        <div class="date">
+            <small>SEN</small>
+            <strong>24</strong>
+        </div>
+
+        <div class="date">
+            <small>SEL</small>
+            <strong>25</strong>
+        </div>
+
+        <div class="date">
+            <small>RAB</small>
+            <strong>26</strong>
+        </div>
+
+    </div>
+
+
+    <div class="content">
+
+        <!-- MOVIES -->
+
+        <div class="movie-grid">
+
+
+            <!-- MOVIE 1 -->
+
+            <div
+                class="movie"
+                onclick="selectMovie(
+                    this,
+                    'Superman',
+                    'Action, Adventure',
+                    'https://image.tmdb.org/t/p/w500/3V4kLQg0kSqPLctI5ziYWabAZYF.jpg'
+                )"
+            >
+
+                <div class="poster">
+
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/3V4kLQg0kSqPLctI5ziYWabAZYF.jpg"
+                        alt="Superman"
+                    >
+
+                </div>
+
+                <div class="movie-info">
+
+                    <h3>Superman</h3>
+
+                    <div class="movie-meta">
+                        <span>2h 10m</span>
+                        <span>Action</span>
+                        <span class="rating">8.1</span>
+                    </div>
+
+                    <div class="showtimes">
+
+                        <button
+                            class="time"
+                            onclick="selectTime(event, '13:20')"
+                        >
+                            13:20
+                        </button>
+
+                        <button
+                            class="time"
+                            onclick="selectTime(event, '16:10')"
+                        >
+                            16:10
+                        </button>
+
+                        <button
+                            class="time"
+                            onclick="selectTime(event, '19:30')"
+                        >
+                            19:30
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MOVIE 2 -->
+
+            <div
+                class="movie"
+                onclick="selectMovie(
+                    this,
+                    'The Fantastic 4',
+                    'Adventure, Sci-Fi',
+                    'https://image.tmdb.org/t/p/w500/8H8y9w7fJr7nXjWJf5nYk1z3k2M.jpg'
+                )"
+            >
+
+                <div class="poster">
+
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/8H8y9w7fJr7nXjWJf5nYk1z3k2M.jpg"
+                        alt="The Fantastic 4"
+                    >
+
+                </div>
+
+                <div class="movie-info">
+
+                    <h3>The Fantastic 4</h3>
+
+                    <div class="movie-meta">
+                        <span>1h 55m</span>
+                        <span>Sci-Fi</span>
+                        <span class="rating">7.8</span>
+                    </div>
+
+                    <div class="showtimes">
+
+                        <button
+                            class="time"
+                            onclick="selectTime(event, '12:45')"
+                        >
+                            12:45
+                        </button>
+
+                        <button
+                            class="time"
+                            onclick="selectTime(event, '15:30')"
+                        >
+                            15:30
+                        </button>
+
+                        <button
+                            class="time"
+                            onclick="selectTime(event, '20:00')"
+                        >
+                            20:00
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MOVIE 3 -->
+
+            <div
+                class="movie"
+                onclick="selectMovie(
+                    this,
+                    'How to Train Your Dragon',
+                    'Fantasy, Adventure',
+                    'https://image.tmdb.org/t/p/w500/ygGmAO60t8GyqBZtD0bWm8c0Q.jpg'
+                )"
+            >
+
+                <div class="poster">
+
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/ygGmAO60t8GyqBZtD0bWm8c0Q.jpg"
+                        alt="How to Train Your Dragon"
+                    >
+
+                </div>
+
+                <div class="movie-info">
+
+                    <h3>How to Train Your Dragon</h3>
+
+                    <div class="movie-meta">
+                        <span>2h 05m</span>
+                        <span>Fantasy</span>
+                        <span class="rating">8.0</span>
+                    </div>
+
+                    <div class="showtimes">
+
+                        <button
+                            class="time"
+                            onclick="selectTime(event, '14:00')"
+                        >
+                            14:00
+                        </button>
+
+                        <button
+                            class="time"
+                            onclick="selectTime(event, '17:15')"
+                        >
+                            17:15
+                        </button>
+
+                        <button
+                            class="time"
+                            onclick="selectTime(event, '20:40')"
+                        >
+                            20:40
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MOVIE 4 -->
+
+            <div
+                class="movie"
+                onclick="selectMovie(
+                    this,
+                    'Jack Reacher',
+                    'Action, Thriller',
+                    'https://image.tmdb.org/t/p/w500/1E5baAaEse26fej7uHcjOgEE2t2.jpg'
+                )"
+            >
+
+                <div class="poster">
+
+                    <img
+                        src="https://image.tmdb.org/t/p/w500/1E5baAaEse26fej7uHcjOgEE2t2.jpg"
+                        alt="Jack Reacher"
+                    >
+
+                </div>
+
+                <div class="movie-info">
+
+                    <h3>Jack Reacher</h3>
+
+                    <div class="movie-meta">
+                        <span>2h 10m</span>
+                        <span>Action</span>
+                        <span class="rating">7.6</span>
+                    </div>
+
+                    <div class="showtimes">
+
+                        <button
+                            class="time"
+                            onclick="selectTime(event, '13:00')"
+                        >
+                            13:00
+                        </button>
+
+                        <button
+                            class="time"
+                            onclick="selectTime(event, '18:20')"
+                        >
+                            18:20
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOOKING PANEL -->
+
+        <aside class="booking">
+
+            <h2>Pesan Tiket</h2>
+
+            <div
+                class="empty"
+                id="emptyBooking"
+            >
+                Pilih film terlebih dahulu
+                untuk mulai memesan tiket.
+            </div>
+
+
+            <div
+                class="selected-movie"
+                id="selectedMovie"
+            >
+
+                <img
+                    id="selectedPoster"
+                    src=""
+                    alt=""
+                >
+
+                <h3 id="selectedTitle"></h3>
+
+                <p id="selectedGenre"></p>
+
+                <div class="clear"></div>
+
+            </div>
+
+
+            <!-- SEAT -->
+
+            <div
+                class="booking-section"
+                id="seatSection"
+                style="display:none;"
+            >
+
+                <div class="booking-label">
+                    PILIH KURSI
+                </div>
+
+                <div class="screen">
+                    SCREEN
+                </div>
+
+                <div class="seats">
+
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+                    <div class="seat taken"></div>
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+                    <div class="seat taken"></div>
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+
+                    <div class="seat"></div>
+                    <div class="seat taken"></div>
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+                    <div class="seat taken"></div>
+                    <div class="seat"></div>
+
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+                    <div class="seat"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUMMARY -->
+
+            <div
+                class="summary"
+                id="summary"
+                style="display:none;"
+            >
+
+                <div class="row">
+                    <span>Film</span>
+                    <span id="summaryMovie">-</span>
+                </div>
+
+                <div class="row">
+                    <span>Jadwal</span>
+                    <span id="summaryTime">-</span>
+                </div>
+
+                <div class="row">
+                    <span>Kursi</span>
+                    <span id="summarySeats">0</span>
+                </div>
+
+                <div class="row">
+                    <span>Harga / kursi</span>
+                    <span>Rp 45.000</span>
+                </div>
+
+                <div class="total">
+                    <span>Total</span>
+                    <span id="totalPrice">
+                        Rp 0
+                    </span>
+                </div>
+
+                <button
+                    class="book"
+                    onclick="confirmBooking()"
+                >
+                    Pesan Sekarang
+                </button>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<script>
+
+let selectedMovie = null;
+let selectedTimeValue = null;
+let ticketPrice = 45000;
+
+
+/* ================= MOVIE ================= */
+
+function selectMovie(element, title, genre, poster) {
+
+    document
+        .querySelectorAll(".movie")
+        .forEach(movie => {
+            movie.classList.remove("selected");
+        });
+
+    element.classList.add("selected");
+
+    selectedMovie = title;
+
+    document
+        .getElementById("emptyBooking")
+        .style.display = "none";
+
+    document
+        .getElementById("selectedMovie")
+        .style.display = "block";
+
+    document
+        .getElementById("seatSection")
+        .style.display = "block";
+
+    document
+        .getElementById("summary")
+        .style.display = "block";
+
+    document
+        .getElementById("selectedPoster")
+        .src = poster;
+
+    document
+        .getElementById("selectedTitle")
+        .textContent = title;
+
+    document
+        .getElementById("selectedGenre")
+        .textContent = genre;
+
+    document
+        .getElementById("summaryMovie")
+        .textContent = title;
+
+    updateTotal();
+}
+
+
+/* ================= TIME ================= */
+
+function selectTime(event, time) {
+
+    event.stopPropagation();
+
+    selectedTimeValue = time;
+
+    const parent =
+        event.target.closest(".movie");
+
+    parent
+        .querySelectorAll(".time")
+        .forEach(button => {
+            button.classList.remove("selected");
+        });
+
+    event.target.classList.add("selected");
+
+    document
+        .getElementById("summaryTime")
+        .textContent = time;
+
+    updateTotal();
+}
+
+
+/* ================= SEATS ================= */
+
+document
+    .querySelectorAll(".seat")
+    .forEach(seat => {
+
+        seat.addEventListener("click", function() {
+
+            if (
+                this.classList.contains("taken")
+            ) {
+                return;
+            }
+
+            this.classList.toggle("selected");
+
+            updateTotal();
+
+        });
+
+    });
+
+
+function getSelectedSeats() {
+
+    return document
+        .querySelectorAll(".seat.selected")
+        .length;
+
+}
+
+
+/* ================= TOTAL ================= */
+
+function updateTotal() {
+
+    const seats =
+        getSelectedSeats();
+
+    document
+        .getElementById("summarySeats")
+        .textContent = seats;
+
+    document
+        .getElementById("totalPrice")
+        .textContent =
+        "Rp " +
+        (seats * ticketPrice)
+        .toLocaleString("id-ID");
+
+}
+
+
+/* ================= BOOK ================= */
+
+function confirmBooking() {
+
+    const seats =
+        getSelectedSeats();
+
+    if (!selectedMovie) {
+
+        alert(
+            "Silakan pilih film terlebih dahulu."
+        );
+
+        return;
+    }
+
+    if (!selectedTimeValue) {
+
+        alert(
+            "Silakan pilih jadwal film."
+        );
+
+        return;
+    }
+
+    if (seats === 0) {
+
+        alert(
+            "Silakan pilih minimal satu kursi."
+        );
+
+        return;
+    }
+
+    const total =
+        seats * ticketPrice;
+
+    alert(
+        "Pesanan berhasil dibuat!\n\n" +
+        "Film: " +
+        selectedMovie +
+        "\n" +
+        "Jadwal: " +
+        selectedTimeValue +
+        "\n" +
+        "Jumlah kursi: " +
+        seats +
+        "\n" +
+        "Total: Rp " +
+        total.toLocaleString("id-ID")
+    );
+
+}
+
+
+/* ================= DATE ================= */
+
+document
+    .querySelectorAll(".date")
+    .forEach(date => {
+
+        date.addEventListener(
+            "click",
+            function() {
+
+                document
+                    .querySelectorAll(".date")
+                    .forEach(item =>
+                        item.classList.remove("active")
+                    );
+
+                this.classList.add("active");
+
+            }
+        );
+
+    });
+
+</script>
+
+</body>
+</html>
